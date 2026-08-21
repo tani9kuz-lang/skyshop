@@ -3,6 +3,7 @@ package org.skypro.skyshop.controller;
 import org.skypro.skyshop.model.SearchResult;
 import org.skypro.skyshop.model.article.Article;
 import org.skypro.skyshop.model.basket.UserBasket;
+import org.skypro.skyshop.model.exception.NoSuchProductException;
 import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.service.BasketService;
 import org.skypro.skyshop.service.SearchService;
@@ -48,7 +49,7 @@ public class ShopController {
         try {
             basketService.addProductById(id);
             return "*Продукт успешно добавлен*";
-        } catch (IllegalArgumentException e) {
+        } catch (NoSuchProductException e) {
             return "Ошибка: " + e.getMessage();
         }
     }
