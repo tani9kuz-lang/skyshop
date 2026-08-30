@@ -1,9 +1,10 @@
 package org.skypro.skyshop.service;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.skypro.skyshop.model.basket.ProductBasket;
 import org.skypro.skyshop.model.basket.UserBasket;
 import org.skypro.skyshop.model.exception.NoSuchProductException;
@@ -19,18 +20,15 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+@ExtendWith(MockitoExtension.class)
 public class BasketServiceTest {
+    @InjectMocks
     private BasketService basketService;
+    @Mock
     private ProductBasket productBasketMock;
+    @Mock
     private StorageService storageServiceMock;
 
-    @BeforeEach
-    void setUp() {
-        productBasketMock = Mockito.mock(ProductBasket.class);
-        storageServiceMock = Mockito.mock(StorageService.class);
-
-        basketService = new BasketService(productBasketMock, storageServiceMock);
-    }
 
     // Добавление несуществующего товара в корзину
     @Test
