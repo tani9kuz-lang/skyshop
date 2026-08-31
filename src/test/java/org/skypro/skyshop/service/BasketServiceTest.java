@@ -1,5 +1,4 @@
 package org.skypro.skyshop.service;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -28,7 +27,6 @@ public class BasketServiceTest {
     private ProductBasket productBasketMock;
     @Mock
     private StorageService storageServiceMock;
-
 
     // Добавление несуществующего товара в корзину
     @Test
